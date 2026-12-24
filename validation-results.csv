@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,16 of 16 rows match expected_output,16 passed 0 failed,PASS,test-log.txt (vvp sim)
+T02,Missing or empty input,out = x when input_b is undriven,"b=z, out=x",PASS,test-log.txt (vvp sim)
+T03,Constraint violation,Rejected: input_a=2 is not 0 or 1,T03: input_a=2 is not 0 or 1 (exit code 1),PASS,test-log.txt (check_inputs.py)

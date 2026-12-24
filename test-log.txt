@@ -1,0 +1,35 @@
+$ python3 check_inputs.py practice-data.csv
+16 row(s) checked, 0 error(s)
+exit code: 0
+$ iverilog -Wall -o sim controller.v controller_tb.v
+exit code: 0
+$ vvp sim
+VCD info: dumpfile waveform.vcd opened for output.
+T01 reset=0 enable=0 a=0 b=0 expected=0 observed=0 PASS
+T02 reset=0 enable=0 a=0 b=1 expected=0 observed=0 PASS
+T03 reset=0 enable=0 a=1 b=0 expected=0 observed=0 PASS
+T04 reset=0 enable=0 a=1 b=1 expected=0 observed=0 PASS
+T05 reset=0 enable=1 a=0 b=0 expected=0 observed=0 PASS
+T06 reset=0 enable=1 a=0 b=1 expected=0 observed=0 PASS
+T07 reset=0 enable=1 a=1 b=0 expected=0 observed=0 PASS
+T08 reset=0 enable=1 a=1 b=1 expected=1 observed=1 PASS
+T09 reset=1 enable=0 a=0 b=0 expected=0 observed=0 PASS
+T10 reset=1 enable=0 a=0 b=1 expected=0 observed=0 PASS
+T11 reset=1 enable=0 a=1 b=0 expected=0 observed=0 PASS
+T12 reset=1 enable=0 a=1 b=1 expected=0 observed=0 PASS
+T13 reset=1 enable=1 a=0 b=0 expected=0 observed=0 PASS
+T14 reset=1 enable=1 a=0 b=1 expected=0 observed=0 PASS
+T15 reset=1 enable=1 a=1 b=0 expected=0 observed=0 PASS
+T16 reset=1 enable=1 a=1 b=1 expected=0 observed=0 PASS
+T01 normal input: 16 passed, 0 failed
+T02 missing input: b=z expected=x observed=x PASS
+controller_tb.v:38: $finish called at 170 (1ns)
+exit code: 0
+$ python3 check_inputs.py synthetic-invalid-value.csv
+T03: input_a=2 is not 0 or 1
+1 row(s) checked, 1 error(s)
+exit code: 1
+$ iverilog -Wall -o sim_gate controller_synth.v controller_tb.v && vvp sim_gate   (synthesized netlist)
+T01 normal input: 16 passed, 0 failed
+T02 missing input: b=z expected=x observed=x PASS
+exit code: 0
